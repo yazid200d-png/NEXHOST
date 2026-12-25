@@ -1,32 +1,69 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1,
-    maximum-scale=1, user-scalable=no">
-  <title>VYORA DRIVE</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090912">
+  <title>NEXHOST</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="world"></div>
+  <header>
+    <a href="#" class="brand"><span class="logo">N</span> NEXHOST</a>
+    <button id="lang">English</button>
+  </header>
 
-  <div class="hud">
-    <strong>VYORA DRIVE</strong>
-    <div id="speed">80 km/h</div>
-  </div>
+  <main>
+    <section id="home">
+      <span class="tag" data-ar="منصة المطورين" data-en="Developer platform"></span>
+      <h1 data-ar="من فكرتك إلى الإنترنت" data-en="From idea to internet"></h1>
+      <p data-ar="أدر مشاريعك من لوحة تحكم واحدة."
+         data-en="Manage your projects from one dashboard."></p>
+      <button class="primary" id="start" data-ar="ابدأ الآن" data-en="Get started"></button>
+      <div class="card">
+        <code dir="ltr">NEXHOST · Build. Deploy. Launch.</code>
+      </div>
+      <h2 data-ar="الباقات المقترحة" data-en="Proposed plans"></h2>
+      <div class="cards">
+        <article class="card"><h3>Starter</h3><p data-ar="مشروع واحد" data-en="1 project"></p></article>
+        <article class="card"><h3>Pro</h3><p data-ar="10 مشاريع" data-en="10 projects"></p></article>
+        <article class="card"><h3>Studio</h3><p data-ar="50 مشروعًا" data-en="50 projects"></p></article>
+      </div>
+      <p data-ar="الاشتراكات والدفع غير مفعّلين بعد." data-en="Subscriptions and payments are not enabled yet."></p>
+    </section>
 
-  <div class="controls">
-    <div class="group">
-      <button data-key="left">◀</button>
-      <button data-key="right">▶</button>
-    </div>
-    <div class="group">
-      <button data-key="brake">فرامل</button>
-      <button data-key="gas">بنزين</button>
-    </div>
-  </div>
+    <section id="auth" hidden>
+      <div class="card">
+        <h2 data-ar="الحساب" data-en="Account"></h2>
+        <form id="authForm">
+          <input id="email" type="email" required placeholder="Email" autocomplete="email">
+          <input id="password" type="password" minlength="6" required
+                 placeholder="Password" autocomplete="current-password">
+          <button class="primary" id="login" type="submit" data-ar="تسجيل الدخول" data-en="Log in"></button>
+          <button id="register" type="button" data-ar="إنشاء حساب" data-en="Create account"></button>
+        </form>
+        <p id="error" role="alert"></p>
+        <button class="back" data-ar="الرئيسية" data-en="Home"></button>
+      </div>
+    </section>
 
-  <script type="module" src="game.js"></script>
+    <section id="dashboard" hidden>
+      <h2 data-ar="لوحة التحكم" data-en="Dashboard"></h2>
+      <p id="userEmail" dir="ltr"></p>
+      <button id="logout" data-ar="تسجيل الخروج" data-en="Log out"></button>
+      <div class="card">
+        <h3 data-ar="إضافة مشروع" data-en="Add project"></h3>
+        <form id="projectForm">
+          <input id="projectName" required maxlength="60" placeholder="Project name">
+          <button class="primary" type="submit" data-ar="حفظ المشروع" data-en="Save project"></button>
+        </form>
+        <p id="projectError" role="alert"></p>
+      </div>
+      <h3 data-ar="مشاريعي" data-en="My projects"></h3>
+      <div id="projects" class="cards"></div>
+    </section>
+  </main>
+  <footer>NEXHOST © 2026</footer>
+  <script type="module" src="./script.js"></script>
 </body>
 </html>
